@@ -22,7 +22,9 @@ def clip(condition, trial):
             t = i-15
             if condition == 'stop':
                 t = t if t < 65 else max(65, t-70)
-            x = min(220, 16+int(t*(.93+trial*.037)))
+            # Keep moving by reflecting at either endpoint.
+            distance = t*(.93+trial*.037) % 408
+            x = 16+int(min(distance, 408-distance))
             y = 65+trial%5
             boxes.append((x, y, 28, 27))
             if condition == 'cross':
@@ -42,7 +44,7 @@ def intersection(a, b):
 def measure(condition, trial, rate):
     """5프레임 이상 ID 전환과 10프레임 이상 미검출 구간을 센다."""
     detector = cv2.createBackgroundSubtractorMOG2(detectShadows=True)
-    tracker = Tracker(max_distance=45)
+    tracker = Tracker()
     kernel = np.ones((5, 5), np.uint8)
     previous = [None, None]
     candidate = [None, None]

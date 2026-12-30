@@ -15,7 +15,7 @@ class Track:
 class Tracker:
     """검출 중심점을 연결하고 만료된 ID를 폐기한다."""
 
-    def __init__(self, max_distance=70, max_missed=12):
+    def __init__(self, max_distance=45, max_missed=12):
         self.tracks = {}
         self.next_id = 0
         self.max_distance = max_distance

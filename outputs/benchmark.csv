@@ -18,7 +18,7 @@ learning_rate,condition,trial,id_switch,failure,excluded_frames
 0.001,cross,7,2,0,10
 0.001,cross,8,2,0,13
 0.001,cross,9,2,0,10
-0.001,cross,10,2,0,10
+0.001,cross,10,3,0,10
 0.001,stop,1,0,0,0
 0.001,stop,2,0,0,0
 0.001,stop,3,0,0,0
